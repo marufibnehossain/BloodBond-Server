@@ -2,7 +2,7 @@ import { MongoClient } from "mongodb";
 import { env } from "./env.js";
 
 const client = new MongoClient(env.mongodbUri);
-const db = client.db("bloodbond");
+const db = client.db("BloodBond");
 
 export const connectDB = async () => {
     await client.connect();
