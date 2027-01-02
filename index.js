@@ -6,6 +6,7 @@ import healthRoutes from "./routes/health.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import userRoutes from "./routes/users.js";
+import adminUserRoutes from "./routes/adminUsers.js";
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.get("/", (req, res) => {
 
 app.use("/health", healthRoutes);
 app.use("/users", userRoutes);
+app.use("/admin/users", adminUserRoutes);
 app.use(notFound);
 app.use(errorHandler);
 

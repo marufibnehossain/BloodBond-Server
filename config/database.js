@@ -8,6 +8,8 @@ export const connectDB = async () => {
     await client.connect();
     await db.command({ ping: 1 });
     console.log("MongoDB connected successfully");
+    await collections.users.createIndex({ createdAt: -1, _id: -1 });
+    await collections.users.createIndex({ status: 1, createdAt: -1, _id: -1 });
 };
 
 export const collections = {
