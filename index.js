@@ -12,6 +12,7 @@ import adminDonationRequestRoutes from "./routes/adminDonationRequests.js";
 import donorRoutes from "./routes/donors.js";
 import fundingRoutes from "./routes/fundings.js";
 import stripeWebhookRoutes from "./routes/stripeWebhook.js";
+import dashboardRoutes from "./routes/dashboard.js";
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use("/donation-requests", donationRequestRoutes);
 app.use("/admin/donation-requests", adminDonationRequestRoutes);
 app.use("/donors", donorRoutes);
 app.use("/fundings", fundingRoutes);
+app.use("/dashboard", dashboardRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
