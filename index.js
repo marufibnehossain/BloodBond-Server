@@ -9,6 +9,7 @@ import userRoutes from "./routes/users.js";
 import adminUserRoutes from "./routes/adminUsers.js";
 import donationRequestRoutes from "./routes/donationRequests.js";
 import adminDonationRequestRoutes from "./routes/adminDonationRequests.js";
+import donorRoutes from "./routes/donors.js";
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.use("/users", userRoutes);
 app.use("/admin/users", adminUserRoutes);
 app.use("/donation-requests", donationRequestRoutes);
 app.use("/admin/donation-requests", adminDonationRequestRoutes);
+app.use("/donors", donorRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
