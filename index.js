@@ -5,6 +5,7 @@ import { connectDB } from "./config/database.js";
 import healthRoutes from "./routes/health.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
+import userRoutes from "./routes/users.js";
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/health", healthRoutes);
+app.use("/users", userRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
