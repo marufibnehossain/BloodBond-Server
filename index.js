@@ -10,6 +10,8 @@ import adminUserRoutes from "./routes/adminUsers.js";
 import donationRequestRoutes from "./routes/donationRequests.js";
 import adminDonationRequestRoutes from "./routes/adminDonationRequests.js";
 import donorRoutes from "./routes/donors.js";
+import fundingRoutes from "./routes/fundings.js";
+import stripeWebhookRoutes from "./routes/stripeWebhook.js";
 
 const app = express();
 
@@ -18,6 +20,7 @@ app.use(cors({
     origin: env.clientUrl,
     credentials: true
 }));
+app.use("/webhooks/stripe", stripeWebhookRoutes);
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/", (req, res) => {
@@ -33,6 +36,7 @@ app.use("/admin/users", adminUserRoutes);
 app.use("/donation-requests", donationRequestRoutes);
 app.use("/admin/donation-requests", adminDonationRequestRoutes);
 app.use("/donors", donorRoutes);
+app.use("/fundings", fundingRoutes);
 app.use(notFound);
 app.use(errorHandler);
 

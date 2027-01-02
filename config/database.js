@@ -15,6 +15,8 @@ export const connectDB = async () => {
     await collections.donationRequests.createIndex({ status: 1, createdAt: -1, _id: -1 });
     await collections.donationRequests.createIndex({ createdAt: -1, _id: -1 });
     await collections.users.createIndex({ role: 1, status: 1, bloodGroup: 1, district: 1, upazila: 1, name: 1, _id: 1 });
+    await collections.fundings.createIndex({ stripeSessionId: 1 }, { unique: true });
+    await collections.fundings.createIndex({ createdAt: -1, _id: -1 });
 };
 
 export const collections = {

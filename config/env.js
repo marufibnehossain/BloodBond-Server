@@ -7,7 +7,9 @@ export const env = {
     mongodbUri: process.env.MONGODB_URI,
     jwksUrl: process.env.JWKS_URL,
     jwtIssuer: process.env.JWT_ISSUER,
-    jwtAudience: process.env.JWT_AUDIENCE
+    jwtAudience: process.env.JWT_AUDIENCE,
+    stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+    stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET
 };
 
 if (!env.mongodbUri) {
