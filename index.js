@@ -13,8 +13,10 @@ import donorRoutes from "./routes/donors.js";
 import fundingRoutes from "./routes/fundings.js";
 import stripeWebhookRoutes from "./routes/stripeWebhook.js";
 import dashboardRoutes from "./routes/dashboard.js";
+import chatbotRoutes from "./routes/chatbot.js";
 
 const app = express();
+if (env.nodeEnv === "production") app.set("trust proxy", 1);
 
 app.disable("x-powered-by");
 app.use(cors({
@@ -39,6 +41,7 @@ app.use("/admin/donation-requests", adminDonationRequestRoutes);
 app.use("/donors", donorRoutes);
 app.use("/fundings", fundingRoutes);
 app.use("/dashboard", dashboardRoutes);
+app.use("/chatbot", chatbotRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
