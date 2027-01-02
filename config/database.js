@@ -10,6 +10,10 @@ export const connectDB = async () => {
     console.log("MongoDB connected successfully");
     await collections.users.createIndex({ createdAt: -1, _id: -1 });
     await collections.users.createIndex({ status: 1, createdAt: -1, _id: -1 });
+    await collections.donationRequests.createIndex({ requesterId: 1, createdAt: -1, _id: -1 });
+    await collections.donationRequests.createIndex({ requesterId: 1, status: 1, createdAt: -1, _id: -1 });
+    await collections.donationRequests.createIndex({ status: 1, createdAt: -1, _id: -1 });
+    await collections.donationRequests.createIndex({ createdAt: -1, _id: -1 });
 };
 
 export const collections = {
