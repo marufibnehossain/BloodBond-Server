@@ -26,3 +26,14 @@ export const formatDonationRequest = (request, includePrivateFields = true) => (
 export const canManageAllRequests = (user) => user.status === "active" && ["admin", "volunteer"].includes(user.role);
 
 export const isRequestOwner = (request, user) => request.requesterId.toString() === user._id.toString();
+
+export const formatPublicDonationRequest = (request) => ({
+    id: request._id.toString(),
+    recipientName: request.recipientName,
+    recipientDistrict: request.recipientDistrict,
+    recipientUpazila: request.recipientUpazila,
+    bloodGroup: request.bloodGroup,
+    donationDate: request.donationDate,
+    donationTime: request.donationTime,
+    status: request.status
+});
